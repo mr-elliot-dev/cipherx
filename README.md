@@ -1,82 +1,254 @@
-# CipherX – Advanced Encrypted Text Decryption Toolkit
+# ⚡ CipherX
+### Advanced Encrypted Text Decryption Toolkit
 
-CipherX is a modular Python 3.12+ application for encoding detection and explicitly configured decryption. It provides a PySide6 desktop GUI, CLI, file import/export and pytest tests.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12+-blue?style=for-the-badge&logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-green?style=for-the-badge">
+  <img src="https://img.shields.io/badge/Cryptography-AES%20%7C%20RSA%20%7C%20Fernet-red?style=for-the-badge">
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge">
+</p>
 
-## Architecture
-- `core/`: dispatcher, heuristic detector, validators, KDF helpers and exceptions.
-- `algorithms/`: Base64, Hex, URL, ROT13, Caesar, XOR, Fernet, AES and RSA handlers.
-- `gui/`: PySide6 desktop UI, dialogs, widgets and dark theme.
-- `utils/`: bounded file reads, safe export and privacy-conscious logging.
-- `tests/`: generated-key cryptographic and validation tests.
+<p align="center">
+  <b>Analyze. Identify. Decode. Decrypt.</b>
+  <br>
+  A Python-based toolkit for encrypted text analysis and authorized decryption.
+</p>
 
-## Features and limits
-Base64, hexadecimal, URL decoding, ROT13, Caesar, repeating-key XOR, Fernet, AES-128/192/256 GCM and CBC (PKCS7), RSA-OAEP and RSA-PKCS1v15 backend support. Detection is heuristic and never proves an algorithm. No keys are guessed. SHA/MD5 hashes are not decryptable. AES-GCM requires the correct key, nonce, tag convention and optional AAD. AES-CBC requires the correct key, IV and padding. OpenSSL `enc` compatibility depends on exact cipher, KDF, digest, salt/header and IV parameters; no universal OpenSSL parser is claimed.
+---
 
-## Install: Kali Linux
+## 🖥️ Overview
+
+**CipherX** is an advanced Python application designed to identify common encoding formats and decrypt supported encrypted data when the correct cryptographic key and parameters are available.
+
+Built with Python, Cryptography and PySide6, CipherX provides both a modern desktop interface and a command-line interface.
+
+> ⚠️ CipherX does not crack encryption, guess secret keys, or provide universal decryption. Correct keys and parameters are required.
+
+## ✨ Features
+
+- Multi-format encoding detection
+- Base64, Hexadecimal and URL decoding
+- ROT13 and Caesar cipher
+- XOR cipher
+- Fernet authenticated decryption
+- AES-128 / AES-192 / AES-256
+- AES-GCM and AES-CBC
+- RSA private-key decryption
+- RSA-OAEP and PKCS1v15 backend support
+- PBKDF2 and Argon2id key derivation utilities
+- Modern dark-themed PySide6 GUI
+- Command-line interface
+- TXT, JSON and PEM input support
+- Plaintext and JSON report export
+- Input validation and error handling
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python 3.12+ | Core programming |
+| Cryptography | Encryption/decryption |
+| PySide6 | Desktop GUI |
+| Argon2-cffi | Password-based KDF |
+| Pyperclip | Clipboard dependency |
+| Pydantic | Data validation dependency |
+| Pytest | Automated testing |
+
+## 📂 Project Structure
+
+```text
+CipherX/
+│
+├── main.py
+├── config.py
+├── requirements.txt
+├── README.md
+├── LICENSE
+│
+├── algorithms/
+│   ├── base64_handler.py
+│   ├── hex_handler.py
+│   ├── url_handler.py
+│   ├── caesar.py
+│   ├── xor_cipher.py
+│   ├── fernet_handler.py
+│   ├── aes_handler.py
+│   └── rsa_handler.py
+│
+├── core/
+│   ├── detector.py
+│   ├── decrypt_engine.py
+│   ├── validators.py
+│   ├── key_manager.py
+│   └── exceptions.py
+│
+├── gui/
+│   ├── main_window.py
+│   ├── widgets.py
+│   ├── dialogs.py
+│   └── styles.py
+│
+├── utils/
+│   ├── file_handler.py
+│   ├── logger.py
+│   └── exporter.py
+│
+├── samples/
+│
+└── tests/
+    ├── test_aes.py
+    ├── test_fernet.py
+    ├── test_rsa.py
+    ├── test_encoding.py
+    └── test_validation.py
+```
+
+## 🚀 Installation
+
+### Kali Linux / Ubuntu
+
 ```bash
 sudo apt update
-sudo apt install -y python3 python3-venv python3-pip build-essential
-cd cipherx
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
+sudo apt install python3 python3-venv python3-pip unzip -y
+
+git clone https://github.com/mr-elliot-dev/cipherx
+
+cd CipherX
+
+python3 -m venv venv
+source venv/bin/activate
+
+pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## Install: Windows 11
-Install Python 3.12+ from https://www.python.org/downloads/ and enable PATH.
+### Windows 11
+
 ```powershell
-cd cipherx
-py -3.12 -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
+git clone https://github.com/mr-elliot-dev/CipherX.git
+
+cd CipherX
+
+py -3.12 -m venv venv
+
+venv\Scripts\Activate.ps1
+
 pip install -r requirements.txt
 ```
 
-## Run
-GUI: `python main.py`
-CLI:
+## ⚙️ Usage
+
+### Launch GUI
+
 ```bash
-python main.py --cli --detect "SGVsbG8="
+python main.py
+```
+
+### Command Line Interface
+
+**Base64 decoding**
+
+```bash
 python main.py --cli --algorithm base64 --input "SGVsbG8="
-python main.py --cli --algorithm rot13 --input "Uryyb"
-python main.py --cli --algorithm caesar --shift 3 --input "Khoor"
+```
+
+**Hexadecimal decoding**
+
+```bash
 python main.py --cli --algorithm hex --input "48656c6c6f"
 ```
-AES CLI uses hex ciphertext and hex/Base64 key:
-```bash
-python main.py --cli --algorithm aes-gcm --input CIPHERTEXT_HEX --key AES_KEY_HEX --nonce NONCE_HEX
-python main.py --cli --algorithm aes-cbc --input CIPHERTEXT_HEX --key AES_KEY_HEX --iv IV_HEX
-```
-Prefix `--input` with `@` to read a UTF-8 text file. `--output` writes to a new file and refuses overwrite. Shell arguments may be visible in process listings/history; avoid passing production secrets on command lines.
 
-## Tests
+**ROT13 decoding**
+
 ```bash
-pytest -q
+python main.py --cli --algorithm rot13 --input "Uryyb"
+```
+
+**Caesar cipher**
+
+```bash
+python main.py --cli --algorithm caesar --shift 3 --input "Khoor"
+```
+
+**Format detection**
+
+```bash
+python main.py --cli --detect "SGVsbG8="
+```
+
+## 🔐 Supported Cryptographic Operations
+
+| Algorithm | Operation |
+|---|---|
+| Base64 | Decode |
+| Hex | Decode |
+| URL | Decode |
+| ROT13 | Decode |
+| Caesar | Decode |
+| XOR | Decrypt |
+| Fernet | Decrypt |
+| AES-GCM | Authenticated decrypt |
+| AES-CBC | PKCS7 padded decrypt |
+| RSA-OAEP | Private-key decrypt |
+| RSA-PKCS1v15 | Backend support |
+
+## 🧪 Testing
+
+Run automated tests:
+
+```bash
+pytest -v
+```
+
+Run coverage:
+
+```bash
 pytest --cov=. --cov-report=term-missing
 ```
 
-## Bangla module guide
-- `main.py`: GUI বা CLI চালু করে।
-- `config.py`: application version এবং file/input limit রাখে।
-- `core/detector.py`: format-এর সম্ভাবনা শনাক্ত করে; নিশ্চিত প্রমাণ দেয় না।
-- `core/decrypt_engine.py`: নির্বাচিত algorithm-এর handler চালায়, key অনুমান করে না।
-- `core/validators.py`: input ও file size যাচাই করে।
-- `core/key_manager.py`: PBKDF2 ও Argon2id KDF এবং AES key parsing করে।
-- `core/exceptions.py`: নির্দিষ্ট error class রাখে।
-- `algorithms/`: প্রতিটি encoding ও cryptographic operation আলাদা করে।
-- `gui/main_window.py`: PySide6 desktop interface।
-- `gui/widgets.py`, `dialogs.py`, `styles.py`: reusable UI, message box ও dark theme।
-- `utils/file_handler.py`: TXT/JSON/PEM/binary file পড়ে।
-- `utils/exporter.py`: নতুন file-এ export করে; overwrite করে না।
-- `utils/logger.py`: secret ছাড়া application event log করে।
-- `tests/`: বাস্তব cryptographic key দিয়ে automated test।
+Tests use generated cryptographic keys and actual encrypted sample data.
 
-## Security
-Never use data or keys without authorization. No universal decryption exists. Detection cannot establish the cipher. Python immutable objects cannot be guaranteed zeroized from memory. CBC has no authentication; successful padding is not proof of a correct key. RSA is intended for small payloads or hybrid key wrapping, not large files.
+## ⚠️ Security Notes
 
-## Screenshots
-Add captures under `docs/screenshots/` after running the GUI.
+- Encoding is not encryption.
+- SHA-256 and MD5 hashes cannot be decrypted.
+- AES requires the correct key, IV or nonce and applicable authentication tag.
+- RSA requires the corresponding private key.
+- Fernet requires the correct secret key.
+- Detection confidence is heuristic, not proof.
+- Never share private keys or passwords.
+- Do not use the toolkit on data without authorization.
 
-## License
-MIT. See `LICENSE`.
+## 📸 Screenshots
+
+Add screenshots of the application here:
+
+```text
+docs/
+└── screenshots/
+    ├── main-interface.png
+    ├── detection.png
+    └── decryption.png
+```
+
+## 🎯 Project Purpose
+
+CipherX is developed as an educational and practical cryptography toolkit for learning about encoding formats, cryptographic algorithms, key management and secure data handling.
+
+## 👨‍💻 Author
+
+**mr-elliot-dev**
+
+GitHub: https://github.com/mr-elliot-dev
+
+## 📜 License
+
+This project is licensed under the MIT License.
+
+See [LICENSE](LICENSE) for details.
+
+---
+
+<p align="center">
+  <b>⚡ CipherX — Understand the Cipher. Control the Key.</b>
+</p>
